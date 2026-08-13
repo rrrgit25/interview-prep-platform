@@ -1,0 +1,32 @@
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span>i</span>interviewly</a>
+    <nav aria-label="Primary navigation">
+      @for (item of ['Overview', 'Practice', 'My progress', 'Question bank']; track item) {
+        <button [class.active]="activeNav() === item" (click)="activeNav.set(item)">{{ item }}</button>
+      }
+    </nav>
+    <div class="sidebar-footer"><strong>Need a study plan?</strong><p>Use role-based question paths to focus your preparation.</p><button class="link-button">Explore paths</button></div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">Tuesday, 14 August</p><h1>Good morning, Alex</h1></div><div class="profile">AS</div></header>
+    <section class="hero"><div><span class="tag">YOUR NEXT SESSION</span><h2>Senior Full Stack<br>Engineer</h2><p>Practice a realistic client interview with targeted feedback.</p><button (click)="scheduleInterview()">Schedule practice <span>→</span></button></div><div class="hero-art"><div class="orb"></div><div class="code-card">&lt;/&gt;<br><small>ready when you are</small></div></div></section>
+    @if (error()) { <div class="notice">{{ error() }}</div> }
+    <section class="metrics" aria-label="Interview progress">
+      <article><span class="metric-icon orange">✦</span><div><strong>{{ dashboard()?.completedInterviews ?? '—' }}</strong><p>Interviews completed</p></div></article>
+      <article><span class="metric-icon purple">◎</span><div><strong>{{ dashboard()?.averageScore ?? '—' }}<small>/100</small></strong><p>Average score</p></div></article>
+      <article><span class="metric-icon green">↗</span><div><strong>{{ dashboard()?.practiceStreak ?? '—' }}<small> days</small></strong><p>Practice streak</p></div></article>
+    </section>
+    <section class="content-grid">
+      <div class="panel sessions"><div class="panel-heading"><div><h2>Upcoming sessions</h2><p>Your scheduled mock interviews</p></div><button class="text-button" (click)="loadDashboard()">Refresh</button></div>
+        @if (loading()) { <p class="empty">Loading your schedule…</p> }
+        @else if (dashboard()?.upcomingSessions?.length) {
+          @for (session of dashboard()?.upcomingSessions; track session.id) {
+            <article class="session"><div class="calendar"><strong>{{ session.scheduledAt | date:'dd' }}</strong><span>{{ session.scheduledAt | date:'MMM' }}</span></div><div><h3>{{ session.role }}</h3><p>{{ session.difficulty | titlecase }} · {{ session.scheduledAt | date:'h:mm a' }}</p></div><span class="status">Scheduled</span></article>
+          }
+        } @else { <p class="empty">No sessions yet. Schedule one to start building interview momentum.</p> }
+      </div>
+      <div class="panel focus"><span class="tag">CONTINUE LEARNING</span><h2>System design<br>fundamentals</h2><p>Master the frameworks that make your answers memorable.</p><div class="progress"><span></span></div><small>4 of 8 modules completed</small><button class="text-button">Resume course →</button></div>
+    </section>
+  </main>
+</div>

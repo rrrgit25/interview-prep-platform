@@ -1,0 +1,10 @@
+steps:
+  - name: maven:3.9-eclipse-temurin-21
+    dir: backend
+    entrypoint: mvn
+    args: ["package", "-DskipTests"]
+  - name: gcr.io/cloud-builders/docker
+    dir: backend
+    args: ["build", "-t", "${_AR_HOSTNAME}/${PROJECT_ID}/${_REPOSITORY}/interview-prep-api:$COMMIT_SHA", "."]
+images:
+  - "${_AR_HOSTNAME}/${PROJECT_ID}/${_REPOSITORY}/interview-prep-api:$COMMIT_SHA"
